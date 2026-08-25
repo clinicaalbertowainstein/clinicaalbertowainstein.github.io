@@ -1,0 +1,669 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Ficha de Pré-Consulta — Clínica de Cirurgia Oncológica</title>
+<meta name="description" content="Formulário de pré-consulta para pacientes, com envio direto pelo WhatsApp da clínica." />
+</head>
+<body>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap');
+
+  :root{
+    --bg: #F1F3EF;
+    --surface: #FFFFFF;
+    --surface-alt: #E7ECE6;
+    --ink: #1C2B27;
+    --ink-soft: #566259;
+    --ink-faint: #8B968E;
+    --line: #D8DFD8;
+    --accent: #C97A2B;
+    --accent-ink: #FFFFFF;
+    --accent-tint: #F4E3CC;
+    --teal: #2F6459;
+    --success: #3F7A54;
+    --success-tint: #DDEBE1;
+    --danger: #B23A34;
+    --danger-tint: #F6DFDD;
+    --shadow: 0 1px 2px rgba(28,43,39,0.06), 0 8px 24px -12px rgba(28,43,39,0.18);
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --bg: #121B19;
+      --surface: #1A2523;
+      --surface-alt: #21302C;
+      --ink: #ECEAE1;
+      --ink-soft: #AAB6AE;
+      --ink-faint: #6E7A73;
+      --line: #2B3A36;
+      --accent: #E0964F;
+      --accent-ink: #1B1408;
+      --accent-tint: #3A2E1C;
+      --teal: #7EBBA9;
+      --success: #7FC495;
+      --success-tint: #1E3327;
+      --danger: #E2837C;
+      --danger-tint: #3A211F;
+      --shadow: 0 1px 2px rgba(0,0,0,0.3), 0 8px 24px -12px rgba(0,0,0,0.5);
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg: #121B19;
+    --surface: #1A2523;
+    --surface-alt: #21302C;
+    --ink: #ECEAE1;
+    --ink-soft: #AAB6AE;
+    --ink-faint: #6E7A73;
+    --line: #2B3A36;
+    --accent: #E0964F;
+    --accent-ink: #1B1408;
+    --accent-tint: #3A2E1C;
+    --teal: #7EBBA9;
+    --success: #7FC495;
+    --success-tint: #1E3327;
+    --danger: #E2837C;
+    --danger-tint: #3A211F;
+    --shadow: 0 1px 2px rgba(0,0,0,0.3), 0 8px 24px -12px rgba(0,0,0,0.5);
+  }
+
+  *{ box-sizing: border-box; }
+  body{
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Public Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    -webkit-font-smoothing: antialiased;
+    min-height: 100vh;
+  }
+  h1,h2,h3{
+    font-family: "Fraunces", Georgia, serif;
+    font-weight: 600;
+    text-wrap: balance;
+    margin: 0;
+    letter-spacing: -0.01em;
+  }
+  .mono{ font-family: "IBM Plex Mono", ui-monospace, monospace; }
+
+  #app{ max-width: 640px; margin: 0 auto; padding: 20px 20px 150px; }
+  @media (min-width: 560px){ #app{ padding: 40px 24px 160px; } }
+
+  .brand{
+    display: flex; align-items: center; gap: 10px;
+    margin-bottom: 22px;
+  }
+  .brand-mark{
+    width: 34px; height: 34px; border-radius: 9px;
+    background: var(--teal); color: var(--surface);
+    display: flex; align-items: center; justify-content: center;
+    font-family: "Fraunces", serif; font-weight: 700; font-size: 16px;
+    flex: none;
+  }
+  .brand-text{ line-height: 1.15; }
+  .brand-text .name{ font-size: 13.5px; font-weight: 600; }
+  .brand-text .sub{ font-size: 12px; color: var(--ink-soft); }
+
+  .progress-wrap{ margin-bottom: 26px; }
+  .progress-label{
+    display:flex; justify-content: space-between; align-items:baseline;
+    font-size: 11.5px; color: var(--ink-faint); margin-bottom: 8px;
+    text-transform: uppercase; letter-spacing: 0.06em;
+  }
+  .progress-track{ height: 6px; background: var(--surface-alt); border-radius: 999px; overflow: hidden; }
+  .progress-fill{ height: 100%; background: var(--accent); border-radius: 999px; transition: width 0.35s ease; }
+
+  .step-head{ margin-bottom: 22px; }
+  .step-eyebrow{
+    display:block; font-size: 12px; font-weight: 600; letter-spacing: 0.06em;
+    text-transform: uppercase; color: var(--teal); margin-bottom: 8px;
+  }
+  .step-head h2{ font-size: 25px; margin-bottom: 8px; }
+  .step-head p{ font-size: 14.5px; color: var(--ink-soft); line-height: 1.5; max-width: 52ch; }
+
+  .field{ margin-bottom: 26px; }
+  .field-label{
+    display:block; font-size: 15.5px; font-weight: 600; margin-bottom: 4px; line-height: 1.4;
+  }
+  .field-help{ font-size: 13px; color: var(--ink-soft); margin-bottom: 10px; }
+  .field-req{ color: var(--danger); font-weight: 500; }
+
+  input[type="text"], input[type="tel"], input[type="date"], textarea{
+    width: 100%; font: inherit; font-size: 15.5px; color: var(--ink);
+    background: var(--surface); border: 1.5px solid var(--line); border-radius: 10px;
+    padding: 12px 14px; font-family: "Public Sans", sans-serif;
+  }
+  input[type="text"]:focus, input[type="tel"]:focus, input[type="date"]:focus, textarea:focus{
+    outline: 2px solid var(--accent); outline-offset: 1px; border-color: var(--accent);
+  }
+  textarea{ min-height: 96px; resize: vertical; line-height: 1.5; }
+  ::placeholder{ color: var(--ink-faint); }
+
+  .choices{ display: flex; flex-wrap: wrap; gap: 9px; margin-top: 10px; }
+  .chip-input{ position: absolute; opacity: 0; width: 1px; height: 1px; pointer-events: none; }
+  .chip{
+    display: inline-flex; align-items: center; gap: 7px;
+    padding: 10px 16px; border-radius: 999px; border: 1.5px solid var(--line);
+    background: var(--surface); color: var(--ink); font-size: 14.5px; font-weight: 500;
+    cursor: pointer; user-select: none; transition: background 0.15s, border-color 0.15s, color 0.15s;
+    line-height: 1.3;
+  }
+  .chip:hover{ border-color: var(--accent); }
+  .chip-input:checked + .chip{
+    background: var(--accent); border-color: var(--accent); color: var(--accent-ink);
+  }
+  .chip-input:focus-visible + .chip{ outline: 2px solid var(--accent); outline-offset: 2px; }
+  .chip-mark{ width: 15px; height: 15px; border-radius: 50%; border: 1.5px solid currentColor; flex: none; position: relative; opacity: 0.55; }
+  .chip-input:checked + .chip .chip-mark{ opacity: 1; }
+  .chip-input:checked + .chip .chip-mark::after{
+    content:""; position: absolute; inset: 3px; border-radius: 50%; background: currentColor;
+  }
+  input[type="checkbox"].chip-input + .chip .chip-mark{ border-radius: 5px; }
+
+  .nav-bar{
+    position: fixed; left: 0; right: 0; bottom: 0;
+    background: var(--surface); border-top: 1px solid var(--line);
+    padding: 14px 20px calc(14px + env(safe-area-inset-bottom));
+  }
+  .nav-inner{ max-width: 640px; margin: 0 auto; display: flex; gap: 10px; align-items: center; }
+  .btn{
+    font: inherit; font-size: 15px; font-weight: 600; border-radius: 999px; border: 1.5px solid transparent;
+    padding: 13px 22px; cursor: pointer; font-family: "Public Sans", sans-serif;
+    transition: opacity 0.15s, transform 0.05s; text-decoration: none; text-align: center;
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  }
+  .btn:active{ transform: scale(0.98); }
+  .btn-primary{ background: var(--accent); color: var(--accent-ink); flex: 1; }
+  .btn-ghost{ background: transparent; color: var(--ink-soft); border-color: var(--line); }
+  .nav-hint{ font-size: 12.5px; color: var(--danger); margin-top: 10px; text-align: center; }
+  .send-note{
+    display: none; margin-top: 10px; font-size: 12.5px; color: var(--success);
+    background: var(--success-tint); border-radius: 10px; padding: 9px 12px; text-align: center;
+  }
+
+  .summary-card{
+    background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
+    padding: 18px 18px 6px; margin-bottom: 16px; box-shadow: var(--shadow);
+  }
+  .summary-card h3{ font-size: 15.5px; color: var(--teal); margin-bottom: 12px; }
+  .summary-row{ display: flex; justify-content: space-between; gap: 16px; padding: 9px 0; border-top: 1px solid var(--line); font-size: 14px; }
+  .summary-row:first-of-type{ border-top: none; }
+  .summary-row .q{ color: var(--ink-soft); flex: 1.1; }
+  .summary-row .a{ font-weight: 600; text-align: right; flex: 1; }
+  .edit-link{
+    display: inline-block; margin: 6px 0 14px; font-size: 13px; color: var(--teal); font-weight: 600;
+    text-decoration: none; border-bottom: 1px solid currentColor; cursor: pointer; background: none; border-top:none; border-left:none; border-right:none; padding: 0;
+    font-family: inherit;
+  }
+
+  .consent{
+    display: flex; gap: 10px; align-items: flex-start; background: var(--surface-alt);
+    border-radius: 12px; padding: 14px 16px; margin: 18px 0 6px; font-size: 13.5px; color: var(--ink-soft); line-height: 1.5;
+  }
+  .consent input{ margin-top: 3px; flex: none; width: 17px; height: 17px; accent-color: var(--accent); }
+
+  .privacy-note{ font-size: 12.5px; color: var(--ink-faint); line-height: 1.6; margin-top: 22px; padding-top: 16px; border-top: 1px dashed var(--line); }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ transition: none !important; }
+  }
+</style>
+
+<div id="app"></div>
+
+<script>
+(function(){
+  "use strict";
+
+  var CLINIC_NAME = "Clínica de Cirurgia Oncológica — Câncer de Pele";
+  var WHATSAPP_NUMBER = "5531984315222";
+  var STORAGE_KEY = "pre-consulta-rascunho-v1";
+
+  /* ---------- schema ---------- */
+  var STEPS = [
+    {
+      id: "ident",
+      eyebrow: "Antes da consulta",
+      title: "Vamos começar",
+      subtitle: "Leva cerca de 4 minutos. Suas respostas ajudam sua equipe médica a te conhecer melhor antes de você chegar.",
+      fields: [
+        { id: "nome", type: "text", label: "Nome completo", required: true, placeholder: "Seu nome" },
+        { id: "nascimento", type: "date", label: "Data de nascimento", required: true },
+        { id: "telefone", type: "tel", label: "Telefone / WhatsApp", help: "Usamos apenas para contato sobre sua consulta.", required: false, placeholder: "(00) 00000-0000" }
+      ]
+    },
+    {
+      id: "lesao",
+      eyebrow: "Etapa 2",
+      title: "Motivo da consulta",
+      subtitle: "Conte um pouco sobre o que te trouxe até aqui.",
+      fields: [
+        { id: "q1", type: "radio", required: true, label: "Você percebeu alguma pinta, mancha ou lesão na pele que te preocupa?", short: "Lesão que preocupa",
+          options: [
+            { v: "sim_uma", l: "Sim, uma lesão específica" },
+            { v: "sim_mais", l: "Sim, mais de uma" },
+            { v: "rotina", l: "Não — é consulta de rotina / prevenção" },
+            { v: "nao_sei", l: "Não sei dizer" }
+          ] },
+        { id: "q2", type: "radio", required: true, label: "Há quanto tempo você notou essa alteração?", short: "Tempo da lesão",
+          showIf: function(a){ return a.q1 === "sim_uma" || a.q1 === "sim_mais"; },
+          options: [
+            { v: "menos1m", l: "Menos de 1 mês" },
+            { v: "1a6m", l: "1 a 6 meses" },
+            { v: "6a12m", l: "6 meses a 1 ano" },
+            { v: "mais1a", l: "Mais de 1 ano" },
+            { v: "nao_precisar", l: "Não sei precisar" }
+          ] },
+        { id: "q3", type: "checkbox", label: "Nos últimos meses, essa lesão:", short: "Mudanças na lesão",
+          showIf: function(a){ return a.q1 === "sim_uma" || a.q1 === "sim_mais"; },
+          options: [
+            { v: "aumentou", l: "Aumentou de tamanho" },
+            { v: "mudou_cor", l: "Mudou de cor" },
+            { v: "sangrou", l: "Começou a sangrar" },
+            { v: "coca_dor", l: "Coça ou dói" },
+            { v: "bordas", l: "Ficou com bordas irregulares" },
+            { v: "sem_mudancas", l: "Não notei mudanças" }
+          ] },
+        { id: "q4", type: "radio", required: true, label: "Já foi avaliada por outro médico ou já fez biópsia dessa lesão?", short: "Avaliação/biópsia prévia",
+          showIf: function(a){ return a.q1 === "sim_uma" || a.q1 === "sim_mais"; },
+          options: [
+            { v: "biopsia", l: "Sim, já fiz biópsia" },
+            { v: "avaliada", l: "Sim, avaliada, mas sem biópsia" },
+            { v: "primeira", l: "Não, é a primeira avaliação" }
+          ] }
+      ]
+    },
+    {
+      id: "saude",
+      eyebrow: "Etapa 3",
+      title: "Histórico de saúde",
+      subtitle: "Marque o que se aplica a você — não precisa ter certeza absoluta de nada.",
+      fields: [
+        { id: "q5", type: "checkbox", required: true, label: "Você já teve ou tem alguma dessas condições?", short: "Condições de saúde",
+          options: [
+            { v: "cancer_pele", l: "Câncer de pele, antes" },
+            { v: "outro_cancer", l: "Outro tipo de câncer" },
+            { v: "diabetes", l: "Diabetes" },
+            { v: "pressao", l: "Pressão alta" },
+            { v: "coracao", l: "Problema de coração" },
+            { v: "coagulacao", l: "Problema de coagulação / sangramento" },
+            { v: "doenca_pele", l: "Doença de pele (psoríase, vitiligo...)" },
+            { v: "nenhuma", l: "Nenhuma dessas", exclusive: true }
+          ] },
+        { id: "q6", type: "radio", required: true, label: "Já fez alguma cirurgia antes (qualquer tipo)?", short: "Cirurgia prévia",
+          options: [ { v: "sim", l: "Sim" }, { v: "nao", l: "Não" } ] },
+        { id: "q6_texto", type: "text", label: "Qual(is)? (opcional)", short: "Qual cirurgia", showIf: function(a){ return a.q6 === "sim"; }, placeholder: "Ex.: apendicite, vesícula..." },
+        { id: "q7", type: "checkbox", required: true, label: "Você usa atualmente algum desses medicamentos?", short: "Medicações atuais",
+          options: [
+            { v: "anticoagulante", l: "Anticoagulante ou AAS (remédio para afinar o sangue)" },
+            { v: "pressao_remedio", l: "Remédio para pressão" },
+            { v: "corticoide", l: "Corticoide" },
+            { v: "imunossupressor", l: "Imunossupressor" },
+            { v: "outro", l: "Outro" },
+            { v: "nenhum", l: "Nenhum", exclusive: true }
+          ] },
+        { id: "q7_texto", type: "text", label: "Qual? (opcional)", short: "Qual medicação", showIf: function(a){ return (a.q7||[]).indexOf("outro") > -1; }, placeholder: "Nome do medicamento" },
+        { id: "q8", type: "radio", required: true, label: "Tem alergia a algum medicamento ou anestesia?", short: "Alergia a medicação/anestesia",
+          options: [ { v: "sim", l: "Sim" }, { v: "nao", l: "Não" }, { v: "nao_sei", l: "Não sei" } ] },
+        { id: "q8_texto", type: "text", label: "Qual? (opcional)", short: "Qual alergia", showIf: function(a){ return a.q8 === "sim"; }, placeholder: "Medicamento ou substância" }
+      ]
+    },
+    {
+      id: "sol",
+      eyebrow: "Etapa 4",
+      title: "Pele e sol",
+      subtitle: "Isso ajuda a entender seu tipo de pele e sua exposição ao sol ao longo da vida.",
+      fields: [
+        { id: "q9", type: "radio", required: true, label: "Qual a cor natural da sua pele, sem pegar sol?", short: "Cor da pele",
+          options: [ { v: "muito_clara", l: "Muito clara" }, { v: "clara", l: "Clara" }, { v: "media", l: "Média" }, { v: "morena", l: "Morena" }, { v: "escura", l: "Escura / negra" } ] },
+        { id: "q10", type: "radio", required: true, label: "Quando fica um tempo no sol sem protetor, o que geralmente acontece?", short: "Reação ao sol",
+          options: [
+            { v: "vermelha_nao_bronzeia", l: "Fica vermelha e não bronzeia" },
+            { v: "vermelha_bronzeia_pouco", l: "Fica vermelha e depois bronzeia um pouco" },
+            { v: "bronzeia_facil", l: "Bronzeia com facilidade, quase não fica vermelha" },
+            { v: "bronzeia_muito_facil", l: "Bronzeia muito fácil e nunca fica vermelha" }
+          ] },
+        { id: "q11", type: "radio", required: true, label: "Quantas vezes, mais ou menos, sua pele já descascou por causa de queimadura de sol?", short: "Descamação por queimadura",
+          options: [ { v: "nunca", l: "Nunca" }, { v: "1a3", l: "1 a 3 vezes" }, { v: "4a10", l: "4 a 10 vezes" }, { v: "mais10", l: "Mais de 10 vezes" }, { v: "nao_sei", l: "Não sei dizer" } ] },
+        { id: "q12", type: "radio", required: true, label: "Já teve queimadura solar forte, com bolhas?", short: "Queimadura com bolhas",
+          options: [ { v: "nunca", l: "Nunca" }, { v: "uma_vez", l: "Sim, uma vez" }, { v: "varias", l: "Sim, várias vezes" } ] },
+        { id: "q13", type: "radio", required: true, label: "Cor dos seus olhos", short: "Cor dos olhos",
+          options: [ { v: "claros", l: "Claros (azul / verde)" }, { v: "castanho_claro", l: "Castanho claro / mel" }, { v: "castanho_escuro", l: "Castanho escuro / preto" } ] },
+        { id: "q14", type: "radio", required: true, label: "Quantas pintas (sinais) você acha que tem pelo corpo?", short: "Quantidade de pintas",
+          options: [ { v: "poucas", l: "Poucas (menos de 20)" }, { v: "media", l: "Quantidade média (20 a 50)" }, { v: "muitas", l: "Muitas (mais de 50)" }, { v: "nao_sei", l: "Não sei" } ] },
+        { id: "q15", type: "radio", required: true, label: "Com que frequência você usa protetor solar?", short: "Uso de protetor solar",
+          options: [ { v: "nunca", l: "Nunca uso" }, { v: "as_vezes", l: "Uso às vezes" }, { v: "todo_dia", l: "Uso todos os dias" } ] },
+        { id: "q16", type: "radio", required: true, label: "Já fez bronzeamento artificial (câmara de bronzeamento)?", short: "Bronzeamento artificial",
+          options: [ { v: "sim", l: "Sim" }, { v: "nao", l: "Não" } ] },
+        { id: "q17", type: "radio", required: true, label: "Como você descreveria sua exposição ao sol ao longo da vida?", short: "Exposição solar na vida",
+          options: [ { v: "baixa", l: "Baixa" }, { v: "moderada", l: "Moderada" }, { v: "alta", l: "Alta (praia, esportes, trabalho ao ar livre)" } ] }
+      ]
+    },
+    {
+      id: "familia",
+      eyebrow: "Etapa 5",
+      title: "Família, trabalho e hábitos",
+      subtitle: "Últimas perguntas de contexto.",
+      fields: [
+        { id: "q18", type: "checkbox", required: true, label: "Alguém da sua família (pais, irmãos, avós, tios) já teve:", short: "Câncer na família",
+          options: [
+            { v: "melanoma", l: "Câncer de pele (melanoma)" },
+            { v: "outro_pele", l: "Câncer de pele (outro tipo)" },
+            { v: "outro_cancer", l: "Outro tipo de câncer" },
+            { v: "nao_sei", l: "Não sei / sem certeza" },
+            { v: "ninguem", l: "Ninguém na família teve câncer", exclusive: true }
+          ] },
+        { id: "q19", type: "radio", required: true, label: "Seu trabalho envolve ficar exposto ao sol por longos períodos?", short: "Trabalho exposto ao sol",
+          options: [ { v: "todos_dias", l: "Sim, todos os dias" }, { v: "as_vezes", l: "Sim, às vezes" }, { v: "nao", l: "Não" } ] },
+        { id: "q20", type: "radio", required: true, label: "Já teve contato frequente com produtos químicos, tintas ou radiação no trabalho?", short: "Químicos/radiação no trabalho",
+          options: [ { v: "sim", l: "Sim" }, { v: "nao", l: "Não" }, { v: "nao_sei", l: "Não sei" } ] },
+        { id: "q21", type: "radio", required: true, label: "Você fuma ou já fumou?", short: "Tabagismo",
+          options: [ { v: "nunca", l: "Nunca fumei" }, { v: "parei", l: "Já fumei, parei" }, { v: "fumo", l: "Fumo atualmente" } ] },
+        { id: "q22", type: "radio", required: true, label: "Consome bebida alcoólica?", short: "Álcool",
+          options: [ { v: "nao_bebo", l: "Não bebo" }, { v: "socialmente", l: "Socialmente" }, { v: "frequente", l: "Frequentemente" } ] }
+      ]
+    },
+    {
+      id: "final",
+      eyebrow: "Última etapa",
+      title: "Quase lá",
+      msgTitle: "Observações finais",
+      subtitle: "Revise suas respostas e envie pelo WhatsApp da clínica.",
+      fields: [
+        { id: "obs", type: "textarea", label: "Há algo mais que gostaria de contar ao seu médico antes da consulta? (opcional)", short: "Observações", placeholder: "Escreva aqui, se quiser..." }
+      ]
+    }
+  ];
+
+  var FIELD_INDEX = {};
+  STEPS.forEach(function(s){ s.fields.forEach(function(f){ FIELD_INDEX[f.id] = f; }); });
+
+  var OPTION_LABEL = {};
+  STEPS.forEach(function(s){
+    s.fields.forEach(function(f){
+      if(f.options){
+        OPTION_LABEL[f.id] = {};
+        f.options.forEach(function(o){ OPTION_LABEL[f.id][o.v] = o.l; });
+      }
+    });
+  });
+
+  /* ---------- state ---------- */
+  var answers = {};
+  var stepIndex = 0;
+
+  function loadDraft(){
+    try{
+      var raw = localStorage.getItem(STORAGE_KEY);
+      if(raw){
+        var draft = JSON.parse(raw);
+        if(draft && draft.answers) answers = draft.answers;
+      }
+    }catch(e){ /* storage unavailable — continue without draft */ }
+  }
+  function saveDraft(){
+    try{ localStorage.setItem(STORAGE_KEY, JSON.stringify({ answers: answers })); }catch(e){}
+  }
+  function clearDraft(){ try{ localStorage.removeItem(STORAGE_KEY); }catch(e){} }
+
+  function esc(str){
+    return String(str == null ? "" : str).replace(/[&<>"']/g, function(c){
+      return ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" })[c];
+    });
+  }
+
+  function visibleFields(step){
+    return step.fields.filter(function(f){ return !f.showIf || f.showIf(answers); });
+  }
+
+  function stepIsValid(step){
+    var ok = true;
+    visibleFields(step).forEach(function(f){
+      if(!f.required) return;
+      var v = answers[f.id];
+      if(f.type === "checkbox"){ if(!v || v.length === 0) ok = false; }
+      else{ if(!v || String(v).trim() === "") ok = false; }
+    });
+    return ok;
+  }
+
+  function answerDisplay(f){
+    var v = answers[f.id];
+    if(f.type === "checkbox"){
+      if(!v || v.length === 0) return null;
+      return v.map(function(x){ return OPTION_LABEL[f.id][x] || x; }).join(", ");
+    }
+    if(f.type === "radio"){
+      if(!v) return null;
+      return OPTION_LABEL[f.id][v] || v;
+    }
+    if(!v || String(v).trim() === "") return null;
+    return v;
+  }
+
+  /* ---------- rendering: wizard ---------- */
+  function fieldHTML(f){
+    var out = "";
+    var label = '<label class="field-label" for="' + f.id + '">' + esc(f.label) + (f.required ? ' <span class="field-req">*</span>' : "") + "</label>";
+    var help = f.help ? '<div class="field-help">' + esc(f.help) + "</div>" : "";
+
+    if(f.type === "text" || f.type === "tel" || f.type === "date"){
+      var val = answers[f.id] || "";
+      out = '<div class="field" data-field="' + f.id + '">' + label + help +
+        '<input type="' + f.type + '" id="' + f.id + '" name="' + f.id + '" value="' + esc(val) + '"' +
+        (f.placeholder ? ' placeholder="' + esc(f.placeholder) + '"' : "") + " /></div>";
+    } else if(f.type === "textarea"){
+      var tval = answers[f.id] || "";
+      out = '<div class="field" data-field="' + f.id + '">' + label + help +
+        '<textarea id="' + f.id + '" name="' + f.id + '" placeholder="' + esc(f.placeholder || "") + '">' + esc(tval) + "</textarea></div>";
+    } else if(f.type === "radio"){
+      var rv = answers[f.id];
+      var chips = f.options.map(function(o){
+        var checked = rv === o.v ? " checked" : "";
+        var id = f.id + "__" + o.v;
+        return '<input class="chip-input" type="radio" name="' + f.id + '" id="' + id + '" value="' + o.v + '"' + checked + ">" +
+          '<label class="chip" for="' + id + '"><span class="chip-mark"></span>' + esc(o.l) + "</label>";
+      }).join("");
+      out = '<div class="field" data-field="' + f.id + '">' + label + help + '<div class="choices">' + chips + "</div></div>";
+    } else if(f.type === "checkbox"){
+      var cv = answers[f.id] || [];
+      var cchips = f.options.map(function(o){
+        var checked = cv.indexOf(o.v) > -1 ? " checked" : "";
+        var id = f.id + "__" + o.v;
+        return '<input class="chip-input" type="checkbox" name="' + f.id + '" id="' + id + '" value="' + o.v + '" data-exclusive="' + (o.exclusive ? "1" : "0") + '"' + checked + ">" +
+          '<label class="chip" for="' + id + '"><span class="chip-mark"></span>' + esc(o.l) + "</label>";
+      }).join("");
+      out = '<div class="field" data-field="' + f.id + '">' + label + help + '<div class="choices">' + cchips + "</div></div>";
+    }
+    return out;
+  }
+
+  function renderReview(){
+    var html = '<div class="summary-card" style="margin-top:6px;"><h3>Revisão das suas respostas</h3>';
+    var any = false;
+    var rows = "";
+    STEPS.forEach(function(step, idx){
+      if(step.id === "final") return;
+      visibleFields(step).forEach(function(f){
+        var disp = answerDisplay(f);
+        if(disp === null) return;
+        any = true;
+        rows += '<div class="summary-row"><span class="q">' + esc(f.short || f.label) + '</span><span class="a">' + esc(disp) + "</span></div>";
+      });
+    });
+    html += rows + "</div>";
+    html += '<button type="button" class="edit-link" data-step="1">Editar respostas anteriores</button>';
+    return html;
+  }
+
+  function renderStep(){
+    var step = STEPS[stepIndex];
+    var app = document.getElementById("app");
+    var isLast = stepIndex === STEPS.length - 1;
+    var pct = Math.round(((stepIndex) / (STEPS.length - 1)) * 100);
+
+    var html = "";
+    html += '<div class="brand"><div class="brand-mark">Rx</div><div class="brand-text"><div class="name">' + esc(CLINIC_NAME) + '</div><div class="sub">Ficha de pré-consulta</div></div></div>';
+    html += '<div class="progress-wrap"><div class="progress-label"><span class="mono">Etapa ' + (stepIndex + 1) + ' de ' + STEPS.length + '</span><span class="mono">' + pct + '%</span></div><div class="progress-track"><div class="progress-fill" style="width:' + pct + '%"></div></div></div>';
+    html += '<div class="step-head"><span class="step-eyebrow">' + esc(step.eyebrow) + '</span><h2>' + esc(step.title) + '</h2><p>' + esc(step.subtitle) + '</p></div>';
+    html += '<form id="step-form" novalidate>';
+    visibleFields(step).forEach(function(f){ html += fieldHTML(f); });
+    html += "</form>";
+
+    if(isLast){
+      html += renderReview();
+      html += '<label class="consent"><input type="checkbox" id="consent-check"' + (answers.__consent ? " checked" : "") + ' />Confirmo que as informações acima são verdadeiras, para uso da equipe médica na preparação da minha consulta.</label>';
+      html += '<div class="privacy-note">Suas respostas são enviadas diretamente para o WhatsApp da clínica e usadas apenas pela equipe médica para preparar sua consulta. Este formulário não substitui a avaliação médica presencial.</div>';
+    }
+
+    app.innerHTML = html;
+
+    var backBtn = stepIndex > 0 ? '<button type="button" class="btn btn-ghost" id="btn-back">Voltar</button>' : "";
+    var navHTML;
+    if(isLast){
+      navHTML = '<div class="nav-inner">' + backBtn + '<a class="btn btn-primary" id="btn-send" href="#" target="_blank" rel="noopener">Enviar via WhatsApp</a></div><div id="nav-hint"></div><div class="send-note" id="send-note">WhatsApp aberto com sua mensagem pronta. Toque em enviar por lá para concluir. ✓</div>';
+    } else {
+      navHTML = '<div class="nav-inner">' + backBtn + '<button type="button" class="btn btn-primary" id="btn-next">Continuar</button></div><div id="nav-hint"></div>';
+    }
+
+    var existingNav = document.getElementById("nav-bar");
+    if(existingNav) existingNav.remove();
+    var nav = document.createElement("div");
+    nav.className = "nav-bar";
+    nav.id = "nav-bar";
+    nav.innerHTML = navHTML;
+    document.body.appendChild(nav);
+
+    attachHandlers(step, isLast);
+    window.scrollTo(0, 0);
+  }
+
+  function attachHandlers(step, isLast){
+    var app = document.getElementById("app");
+
+    app.querySelectorAll('input[type="text"], input[type="tel"], input[type="date"], textarea').forEach(function(el){
+      el.addEventListener("input", function(){
+        answers[el.name] = el.value;
+        saveDraft();
+        if(isLast) updateSendHref();
+      });
+    });
+    app.querySelectorAll('input[type="radio"].chip-input').forEach(function(el){
+      el.addEventListener("change", function(){
+        answers[el.name] = el.value;
+        saveDraft();
+        renderStep();
+      });
+    });
+    app.querySelectorAll('input[type="checkbox"].chip-input').forEach(function(el){
+      el.addEventListener("change", function(){
+        var name = el.name;
+        var cur = (answers[name] || []).slice();
+        var field = FIELD_INDEX[name];
+        if(el.dataset.exclusive === "1" && el.checked){
+          cur = [el.value];
+        } else {
+          if(el.checked){ if(cur.indexOf(el.value) === -1) cur.push(el.value); }
+          else { cur = cur.filter(function(v){ return v !== el.value; }); }
+          if(el.checked){
+            var exclusiveVals = field.options.filter(function(o){ return o.exclusive; }).map(function(o){ return o.v; });
+            cur = cur.filter(function(v){ return exclusiveVals.indexOf(v) === -1 || v === el.value; });
+          }
+        }
+        answers[name] = cur;
+        saveDraft();
+        renderStep();
+      });
+    });
+
+    var consentBox = document.getElementById("consent-check");
+    if(consentBox){
+      consentBox.addEventListener("change", function(){
+        answers.__consent = consentBox.checked;
+        saveDraft();
+        updateSendHref();
+        var hint = document.getElementById("nav-hint");
+        if(hint) hint.textContent = "";
+      });
+    }
+
+    document.querySelectorAll(".edit-link").forEach(function(el){
+      el.addEventListener("click", function(){
+        var idx = parseInt(el.dataset.step, 10);
+        stepIndex = idx;
+        renderStep();
+      });
+    });
+
+    var backBtn = document.getElementById("btn-back");
+    if(backBtn) backBtn.addEventListener("click", function(){ stepIndex -= 1; renderStep(); });
+
+    if(isLast){
+      updateSendHref();
+      var sendBtn = document.getElementById("btn-send");
+      sendBtn.addEventListener("click", function(e){
+        if(!answers.__consent){
+          e.preventDefault();
+          document.getElementById("nav-hint").textContent = "Confirme a caixa acima antes de enviar.";
+          return;
+        }
+        clearDraft();
+        var note = document.getElementById("send-note");
+        if(note) note.style.display = "block";
+      });
+    } else {
+      var nextBtn = document.getElementById("btn-next");
+      nextBtn.addEventListener("click", function(){
+        if(!stepIsValid(step)){
+          document.getElementById("nav-hint").textContent = "Responda os itens marcados com * para continuar.";
+          return;
+        }
+        stepIndex += 1;
+        renderStep();
+      });
+    }
+  }
+
+  /* ---------- WhatsApp message ---------- */
+  function buildWhatsAppMessage(){
+    var lines = [];
+    lines.push("*Ficha de pré-consulta*");
+    if(answers.nome) lines.push("Paciente: " + answers.nome);
+    if(answers.nascimento) lines.push("Nascimento: " + answers.nascimento);
+    if(answers.telefone) lines.push("Telefone: " + answers.telefone);
+
+    STEPS.forEach(function(step){
+      if(step.id === "ident") return;
+      var stepLines = [];
+      step.fields.forEach(function(f){
+        if(f.showIf && !f.showIf(answers)) return;
+        var disp = answerDisplay(f);
+        if(disp === null) return;
+        stepLines.push((f.short || f.label) + ": " + disp);
+      });
+      if(stepLines.length){
+        lines.push("");
+        lines.push("*" + (step.msgTitle || step.title) + "*");
+        lines = lines.concat(stepLines);
+      }
+    });
+
+    return lines.join("\n");
+  }
+
+  function computeWaUrl(){
+    return "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(buildWhatsAppMessage());
+  }
+
+  function updateSendHref(){
+    var sendBtn = document.getElementById("btn-send");
+    if(sendBtn) sendBtn.setAttribute("href", computeWaUrl());
+  }
+
+  /* ---------- boot ---------- */
+  loadDraft();
+  renderStep();
+})();
+</script>
+
+</body>
+</html>
